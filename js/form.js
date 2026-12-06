@@ -1,3 +1,6 @@
+import {resetScale} from './scale.js';
+import {resetEffects} from './effects.js';
+
 const MAX_HASHTAGS_COUNT = 5;
 const MAX_HASHTAG_LENGTH = 20;
 const MAX_DESCRIPTION_LENGTH = 140;
@@ -76,6 +79,9 @@ function closeUploadForm() {
   uploadInput.value = '';
   pristine.reset();
 
+  resetScale();
+  resetEffects();
+
   document.removeEventListener('keydown', onFormEscKeydown);
 }
 
@@ -91,6 +97,9 @@ function onFormEscKeydown(evt) {
 }
 
 const openUploadForm = () => {
+  resetScale();
+  resetEffects();
+
   uploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
 

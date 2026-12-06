@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
     <link rel="functions" href="functions.js" />
+    <script src="./js/vendor/pristine/pristine.min.js"></script>
     <script type="module" src="./js/main.js"></script>
     <title>Кекстаграм</title>
   </head>
@@ -57,6 +58,7 @@
             <form
               class="img-upload__form"
               id="upload-select-image"
+              action="https://29.javascript.htmlacademy.pro/kekstagram"
               method="post"
               enctype="multipart/form-data"
               autocomplete="off"
@@ -240,6 +242,7 @@
                     <div class="img-upload__field-wrapper">
                       <input
                         class="text__hashtags"
+                        type="text"
                         name="hashtags"
                         placeholder="#ХэшТег"
                       />
@@ -249,6 +252,7 @@
                         class="text__description"
                         name="description"
                         placeholder="Ваш комментарий..."
+                        maxlength="140"
                       ></textarea>
                     </div>
                   </fieldset>

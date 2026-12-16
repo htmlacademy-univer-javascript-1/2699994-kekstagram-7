@@ -5,6 +5,10 @@ const renderPictures = (photos) => {
   const picturesContainer = document.querySelector('.pictures');
   const fragment = document.createDocumentFragment();
 
+  document.querySelectorAll('.picture').forEach((picture) => {
+    picture.remove();
+  });
+
   for (let i = 0; i < photos.length; i++) {
     const photo = photos[i];
 

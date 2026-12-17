@@ -13,6 +13,16 @@ const getNumber = function() {
   };
 };
 
+function debounce (callback, timeoutDelay = 500) {
+  let timeoutId;
+
+  return (...rest) => {
+    clearTimeout(timeoutId);
+
+    timeoutId = setTimeout(() => callback.apply(this, rest), timeoutDelay);
+  };
+}
+
 const getCount = getNumber();
 
-export {randomInt, getCount};
+export {randomInt, getCount, debounce};

@@ -155,13 +155,3 @@ uploadForm.addEventListener('submit', (evt) => {
       .finally(() => { submitButton.disabled = false; });
   }
 });
-
-// Сбрасываем ошибку при вводе текста в поле хештегов
-hashtagsInput.addEventListener('input', () => {
-  pristine.reset();
-});
-
-// Сбрасываем ошибку при вводе текста в поле описания
-descriptionInput.addEventListener('input', () => {
-  pristine.reset();
-});

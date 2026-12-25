@@ -1,5 +1,7 @@
+const BASE_URL = 'https://32.javascript.htmlacademy.pro/kekstagram';
+
 const getData = function() {
-  return fetch('https://29.javascript.htmlacademy.pro/kekstagram/data')
+  return fetch(`${BASE_URL}/data`)
     .then((response) => {
       if (response.ok) {
         return response.json();
@@ -9,7 +11,7 @@ const getData = function() {
 };
 
 const sendData = function(formData) {
-  return fetch('https://29.javascript.htmlacademy.pro/kekstagram', {
+  return fetch(BASE_URL, {
     method: 'POST',
     body: formData
   })

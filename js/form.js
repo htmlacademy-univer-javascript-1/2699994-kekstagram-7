@@ -132,6 +132,11 @@ uploadInput.addEventListener('change', () => {
     const file = uploadInput.files[0];
     const imageUrl = URL.createObjectURL(file);
     previewImage.src = imageUrl;
+
+    const effectsPreviews = document.querySelectorAll('.effects__preview');
+    effectsPreviews.forEach((preview) => {
+      preview.style.backgroundImage = `url(${imageUrl})`;
+    });
     openUploadForm();
   }
 });

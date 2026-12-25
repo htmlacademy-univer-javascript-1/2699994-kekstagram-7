@@ -12,6 +12,7 @@ const uploadInput = uploadForm.querySelector('.img-upload__input');
 const uploadOverlay = uploadForm.querySelector('.img-upload__overlay');
 const closeButton = uploadForm.querySelector('.img-upload__cancel');
 const submitButton = uploadForm.querySelector('.img-upload__submit');
+const previewImage = document.querySelector('.img-upload__preview img');
 
 const hashtagsInput = uploadForm.querySelector('.text__hashtags');
 const descriptionInput = uploadForm.querySelector('.text__description');
@@ -78,6 +79,10 @@ function closeUploadForm() {
   uploadOverlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
 
+  if (previewImage.src.startsWith('blob')) {
+    URL.revokeObjectURL(previewImage.src);
+  }
+
   uploadForm.reset();
   uploadInput.value = '';
   pristine.reset();
@@ -114,6 +119,9 @@ const openUploadForm = () => {
 
 uploadInput.addEventListener('change', () => {
   if (uploadInput.files.length > 0) {
+    const file = uploadInput.files[0];
+    const imageUrl = URL.createObjectURL(file);
+    previewImage.src = imageUrl;
     openUploadForm();
   }
 });

@@ -151,7 +151,13 @@ uploadForm.addEventListener('submit', (evt) => {
         closeUploadForm();
         showUploadSuccess();
       })
-      .catch(() => showUploadError())
+      .catch(() => {
+        showUploadError();
+        const errorElement = document.querySelector('.error');
+        if (errorElement) {
+          errorElement.style.zIndex = '10000';
+        }
+      })
       .finally(() => { submitButton.disabled = false; });
   }
 });

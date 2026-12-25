@@ -1,7 +1,7 @@
-const BASE_URL = 'https://32.javascript.htmlacademy.pro/kekstagram';
+const BASE_URL = 'https://32.javascript.htmlacademy.pro/kekstagram/';
 
 const getData = function() {
-  return fetch(`${BASE_URL}/data`)
+  return fetch(`${BASE_URL}data`)
     .then((response) => {
       if (response.ok) {
         return response.json();

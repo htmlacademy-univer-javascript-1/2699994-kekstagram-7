@@ -39,15 +39,20 @@ const validateHashtagsCount = (value) =>
   getHashtags(value).length <= MAX_HASHTAGS_COUNT;
 
 const validateUniqueHashtags = (value) => {
-  const hashtags = getHashtags(value).map((hashtag) =>
-    hashtag.toLowerCase()
-  );
-
-  return new Set(hashtags).size === hashtags.length;
+  const hashtags = getHashtags(value);
+  if (hashtags.length === 0) {
+    return true;
+  }
+  const lowerCaseHashtags = hashtags.map((hashtag) => hashtag.toLowerCase());
+  return new Set(lowerCaseHashtags).size === hashtags.length;
 };
 
-const validateDescription = (value) =>
-  value.length <= MAX_DESCRIPTION_LENGTH;
+const validateDescription = (value) => {
+  if (value.length === 0) {
+    return true;
+  }
+  return value.length <= MAX_DESCRIPTION_LENGTH;
+};
 
 const pristine = new window.Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
@@ -149,4 +154,14 @@ uploadForm.addEventListener('submit', (evt) => {
       .catch(() => showUploadError())
       .finally(() => { submitButton.disabled = false; });
   }
+});
+
+// Сбрасываем ошибку при вводе текста в поле хештегов
+hashtagsInput.addEventListener('input', () => {
+  pristine.reset();
+});
+
+// Сбрасываем ошибку при вводе текста в поле описания
+descriptionInput.addEventListener('input', () => {
+  pristine.reset();
 });

@@ -25,6 +25,10 @@ const getHashtags = (value) => value.trim().split(/\s+/).filter(Boolean);
 const validateHashtags = (value) => {
   const hashtags = getHashtags(value);
 
+  if (hashtags.length === 0) {
+    return true;
+  }
+
   return hashtags.every((hashtag) =>
     hashtagPattern.test(hashtag) &&
     hashtag.length <= MAX_HASHTAG_LENGTH
@@ -110,6 +114,7 @@ function onFormEscKeydown(evt) {
 const openUploadForm = () => {
   resetScale();
   resetEffects();
+  pristine.reset();
 
   uploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');

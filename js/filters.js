@@ -1,10 +1,6 @@
 import { renderPictures } from './pictures.js';
 import { debounce } from './utils.js';
 
-const defaultFilter = document.querySelector('#filter-default');
-const discussedFilter = document.querySelector('#filter-discussed');
-const randomFilter = document.querySelector('#filter-random');
-
 const setActiveFilter = (activeButton) => {
   document.querySelectorAll('.img-filters__button').forEach((button) => {
     button.classList.remove('img-filters__button--active');
@@ -14,6 +10,10 @@ const setActiveFilter = (activeButton) => {
 };
 
 const initFilters = (photos) => {
+  const defaultFilter = document.querySelector('#filter-default');
+  const discussedFilter = document.querySelector('#filter-discussed');
+  const randomFilter = document.querySelector('#filter-random');
+
   const debounceRender = debounce(renderPictures, 500);
   defaultFilter.addEventListener('click', () => {
     setActiveFilter(defaultFilter);

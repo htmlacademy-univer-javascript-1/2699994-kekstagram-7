@@ -25,6 +25,10 @@ const getHashtags = (value) => value.trim().split(/\s+/).filter(Boolean);
 const validateHashtags = (value) => {
   const hashtags = getHashtags(value);
 
+  if (hashtags.length === 0) {
+    return true;
+  }
+
   return hashtags.every((hashtag) =>
     hashtagPattern.test(hashtag) &&
     hashtag.length <= MAX_HASHTAG_LENGTH
@@ -35,15 +39,20 @@ const validateHashtagsCount = (value) =>
   getHashtags(value).length <= MAX_HASHTAGS_COUNT;
 
 const validateUniqueHashtags = (value) => {
-  const hashtags = getHashtags(value).map((hashtag) =>
-    hashtag.toLowerCase()
-  );
-
-  return new Set(hashtags).size === hashtags.length;
+  const hashtags = getHashtags(value);
+  if (hashtags.length === 0) {
+    return true;
+  }
+  const lowerCaseHashtags = hashtags.map((hashtag) => hashtag.toLowerCase());
+  return new Set(lowerCaseHashtags).size === hashtags.length;
 };
 
-const validateDescription = (value) =>
-  value.length <= MAX_DESCRIPTION_LENGTH;
+const validateDescription = (value) => {
+  if (value.length === 0) {
+    return true;
+  }
+  return value.length <= MAX_DESCRIPTION_LENGTH;
+};
 
 const pristine = new window.Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
@@ -110,6 +119,7 @@ function onFormEscKeydown(evt) {
 const openUploadForm = () => {
   resetScale();
   resetEffects();
+  pristine.reset();
 
   uploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
@@ -122,6 +132,11 @@ uploadInput.addEventListener('change', () => {
     const file = uploadInput.files[0];
     const imageUrl = URL.createObjectURL(file);
     previewImage.src = imageUrl;
+
+    const effectsPreviews = document.querySelectorAll('.effects__preview');
+    effectsPreviews.forEach((preview) => {
+      preview.style.backgroundImage = `url(${imageUrl})`;
+    });
     openUploadForm();
   }
 });
@@ -141,7 +156,13 @@ uploadForm.addEventListener('submit', (evt) => {
         closeUploadForm();
         showUploadSuccess();
       })
-      .catch(() => showUploadError())
+      .catch(() => {
+        showUploadError();
+        const errorElement = document.querySelector('.error');
+        if (errorElement) {
+          errorElement.style.zIndex = '10000';
+        }
+      })
       .finally(() => { submitButton.disabled = false; });
   }
 });

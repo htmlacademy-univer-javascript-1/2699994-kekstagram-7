@@ -5,6 +5,7 @@ const uploadSuccess = document.querySelector('#success').content;
 
 const showDataError = () => {
   const errorElement = document.createElement('div');
+  errorElement.classList.add('data-error');
   errorElement.textContent = 'Не удалось загрузить фотографии. Попробуйте обновить страницу.';
 
   document.body.appendChild(errorElement);

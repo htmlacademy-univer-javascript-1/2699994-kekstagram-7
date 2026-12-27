@@ -47,7 +47,6 @@ const EFFECTS = {
 
 let currentEffect = 'none';
 
-// Создаём слайдер
 window.noUiSlider.create(effectLevelSlider, {
   range: {
     min: 0,
@@ -58,7 +57,6 @@ window.noUiSlider.create(effectLevelSlider, {
   connect: 'lower'
 });
 
-// Обновляем эффект при изменении слайдера
 effectLevelSlider.noUiSlider.on('update', (values, handle, unencoded) => {
   const effect = EFFECTS[currentEffect];
 
@@ -72,7 +70,6 @@ effectLevelSlider.noUiSlider.on('update', (values, handle, unencoded) => {
   previewImage.style.filter = `${effect.filter}(${value}${effect.unit})`;
 });
 
-// Выбираем эффект и сбрасываем интенсивность
 const setEffect = (effectName) => {
   currentEffect = effectName;
 
@@ -97,14 +94,12 @@ const setEffect = (effectName) => {
   });
 };
 
-// Переключаем фильтр по радиокнопкам
 effectsList.addEventListener('change', (evt) => {
   if (evt.target.matches('.effects__radio')) {
     setEffect(evt.target.value);
   }
 });
 
-// Сбрасываем эффект
 const resetEffects = () => {
   originalEffect.checked = true;
   setEffect('none');

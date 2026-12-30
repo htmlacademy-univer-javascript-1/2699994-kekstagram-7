@@ -2,6 +2,8 @@ import {resetScale} from './scale.js';
 import {resetEffects} from './effects.js';
 import {sendData} from './api.js';
 import { showUploadError , showUploadSuccess } from './messages.js';
+import { isEscapeKey } from './utils.js';
+
 
 const MAX_HASHTAGS_COUNT = 5;
 const MAX_HASHTAG_LENGTH = 20;
@@ -18,7 +20,6 @@ const hashtagsInput = uploadForm.querySelector('.text__hashtags');
 const descriptionInput = uploadForm.querySelector('.text__description');
 
 const hashtagPattern = /^#[a-zа-яё0-9]{1,19}$/i;
-
 
 const getHashtags = (value) => value.trim().split(/\s+/).filter(Boolean);
 
@@ -110,7 +111,7 @@ function onFormEscKeydown(evt) {
   const isErrorMessageOpen = document.querySelector('.error');
 
 
-  if (evt.key === 'Escape' && !isTextFieldFocused && !isErrorMessageOpen) {
+  if (isEscapeKey && !isTextFieldFocused && !isErrorMessageOpen) {
     evt.preventDefault();
     closeUploadForm();
   }

@@ -1,17 +1,5 @@
-//Вспомогательные функции
-const randomInt = function (min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-};
 
-
-const getNumber = function() {
-  let count = 0;
-
-  return function () {
-    count++;
-    return count;
-  };
-};
+const isEscapeKey = (evt) => evt.key === 'Escape';
 
 function debounce (callback, timeoutDelay = 500) {
   let timeoutId;
@@ -23,6 +11,4 @@ function debounce (callback, timeoutDelay = 500) {
   };
 }
 
-const getCount = getNumber();
-
-export {randomInt, getCount, debounce};
+export { isEscapeKey, debounce };

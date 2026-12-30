@@ -1,3 +1,5 @@
+import { isEscapeKey } from './utils.js';
+
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImage = bigPicture.querySelector('.big-picture__img img');
 const likesElement = bigPicture.querySelector('.likes-count');
@@ -10,8 +12,8 @@ const loaderCommentsButton = bigPicture.querySelector('.comments-loader');
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 const commentCountElement = bigPicture.querySelector('.social__comment-count');
 
-const onEscKeydown = (evt) => {
-  if (evt.key === 'Escape') {
+const onEscKeydown = () => {
+  if (isEscapeKey) {
     closeBigPicture();
   }
 };

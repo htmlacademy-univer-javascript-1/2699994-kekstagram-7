@@ -1,10 +1,10 @@
-
-const effectLevelContainer = document.querySelector('.img-upload__effect-level');
-const effectLevelSlider = document.querySelector('.effect-level__slider');
-const effectLevelValue = document.querySelector('.effect-level__value');
-const effectsList = document.querySelector('.effects__list');
-const previewImage = document.querySelector('.img-upload__preview img');
-const originalEffect = document.querySelector('#effect-none');
+const uploadForm = document.querySelector('.img-upload__form');
+const effectLevelContainer = uploadForm.querySelector('.img-upload__effect-level');
+const effectLevelSlider = effectLevelContainer.querySelector('.effect-level__slider');
+const effectLevelValue = effectLevelContainer.querySelector('.effect-level__value');
+const effectsList = uploadForm.querySelector('.effects__list');
+const previewImage = uploadForm.querySelector('.img-upload__preview img');
+const originalEffect = uploadForm.querySelector('#effect-none');
 
 const EFFECTS = {
   none: null,

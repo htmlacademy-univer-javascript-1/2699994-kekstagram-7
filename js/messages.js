@@ -1,7 +1,9 @@
+import { isEscapeKey } from './utils.js';
 
 
 const errorTemplate = document.querySelector('#error').content;
 const uploadSuccess = document.querySelector('#success').content;
+
 
 const showDataError = () => {
   const errorElement = document.createElement('div');
@@ -16,12 +18,12 @@ const showUploadSuccess = () => {
   document.body.appendChild(uploadSuccessElement);
   const uploadSuccessMessage = document.querySelector('.success');
 
-  const successButton = uploadSuccessMessage.querySelector('.success__button');
-  successButton.addEventListener('click', closeSuccessMessage);
+  const onSuccessButtonClick = uploadSuccessMessage.querySelector('.success__button');
+  onSuccessButtonClick.addEventListener('click', closeSuccessMessage);
   document.addEventListener('keydown', onEscKeyDown);
 
-  function onEscKeyDown(evt) {
-    if (evt.key === 'Escape') {
+  function onEscKeyDown() {
+    if (isEscapeKey) {
       closeSuccessMessage();
     }
   }
@@ -46,8 +48,8 @@ const showUploadError = () => {
   errorButton.addEventListener('click', closeErrorMessage);
   document.addEventListener('keydown', onEscKeyDown);
 
-  function onEscKeyDown (evt) {
-    if (evt.key === 'Escape') {
+  function onEscKeyDown () {
+    if (isEscapeKey) {
       closeErrorMessage();
     }
   }
